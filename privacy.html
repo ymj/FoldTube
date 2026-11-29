@@ -11,57 +11,315 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://foldtube.app/privacy.html">
   <meta property="og:image" content="https://foldtube.app/img/og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0c10">
   <link rel="icon" href="icon128.png">
   <style>
     :root {
-      --bg: #f5f5f5; --surface: #ffffff; --text: #0f0f0f; --muted: #5f5f5f;
-      --border: #dedede; --accent: #e62117; --link: #065fd4;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      --bg-dark: #0b0c10;
+      --surface: rgba(255, 255, 255, 0.035);
+      --text-dark: #f6f7f9;
+      --muted-dark: rgba(241, 243, 247, 0.72);
+      --border-dark: rgba(255, 255, 255, 0.10);
+      --accent: #ff5647;
+      --link: #ff857d;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f0f0f; --surface: #1c1c1c; --text: #f1f1f1; --muted: #a8a8a8;
-        --border: #303030; --accent: #ff4e45; --link: #3ea6ff;
-      }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    * { box-sizing: border-box; }
+
     body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(880px 380px at 50% 0%, rgba(230, 34, 34, 0.16), transparent 68%),
+        linear-gradient(180deg, #12141b 0%, #0b0c10 420px, #0b0c10 100%);
+      color: var(--text-dark);
+      font-size: 16px;
+      line-height: 1.68;
     }
-    main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
-    header { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; }
-    /* The icon is a dark folder on a transparent background: a light tile keeps
-       it visible on the dark theme. */
-    header .logo {
-      display: grid; place-items: center; width: 48px; height: 48px;
-      background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ═══════════════════════════════════════════
+       Fixed Top Navigation (matches index.html)
+       ═══════════════════════════════════════════ */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(18px, 4vw, 48px);
+      background: rgba(12, 13, 18, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    header .logo img { width: 40px; height: 40px; }
-    header span { font-weight: 700; font-size: 1.15rem; }
-    h1 { margin: 0 0 6px; font-size: 2rem; line-height: 1.2; letter-spacing: -0.01em; }
-    .updated { margin: 0 0 28px; color: var(--muted); font-size: 0.9rem; }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .nav-brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0.75;
+      padding: 7px 11px;
+      border-radius: 8px;
+      transition: opacity 0.2s, background-color 0.2s;
+    }
+    .nav-link:hover,
+    .nav-link[aria-current="page"] {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 650;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-sm {
+      padding: 8px 15px;
+      font-size: 13.5px;
+    }
+
+    .btn-secondary {
+      background: #222634;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .btn-secondary:hover {
+      background: #2c3144;
+      border-color: rgba(255, 255, 255, 0.52);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-secondary.store-firefox:not(.is-detected) svg { color: #ff9436; }
+    .btn-secondary.store-chrome:not(.is-detected) svg { color: #60a5fa; }
+
+    .btn.is-detected {
+      background: linear-gradient(135deg, #e92a2a 0%, #bf1515 100%);
+      color: #ffffff;
+      border-color: rgba(255, 130, 120, 0.4);
+      box-shadow: 0 8px 26px rgba(230, 38, 38, 0.4);
+    }
+
+    .btn-sm svg { width: 16px; height: 16px; flex: none; }
+
+    /* ═══════════════════════════════════════════
+       Privacy Policy Content
+       ═══════════════════════════════════════════ */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 120px 24px 88px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #ff6961;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 840;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin-bottom: 10px;
+    }
+
+    .updated {
+      margin-bottom: 30px;
+      color: rgba(241, 243, 247, 0.55);
+      font-size: 0.92rem;
+    }
+
     .summary {
-      margin: 0 0 36px; padding: 18px 20px; background: var(--surface);
-      border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px;
+      margin-bottom: 40px;
+      padding: 20px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border-dark);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      color: #f1f3f7;
     }
-    h2 { margin: 36px 0 10px; font-size: 1.2rem; }
-    p { margin: 0 0 12px; }
-    ul { margin: 0 0 12px; padding-left: 22px; }
-    li { margin-bottom: 8px; }
-    a { color: var(--link); }
+
+    h2 {
+      margin: 40px 0 12px;
+      font-size: 1.28rem;
+      font-weight: 740;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    main p {
+      margin-bottom: 14px;
+      color: var(--muted-dark);
+    }
+
+    main p.summary {
+      color: #f1f3f7;
+    }
+
+    main ul {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      color: var(--muted-dark);
+    }
+
+    main li {
+      margin-bottom: 10px;
+    }
+
+    main strong {
+      color: #f6f7f9;
+      font-weight: 620;
+    }
+
+    main a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    main a:hover {
+      color: #ffffff;
+    }
+
+    /* ═══════════════════════════════════════════
+       Footer (matches index.html)
+       ═══════════════════════════════════════════ */
     footer {
-      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #08090c;
+      padding: 28px 24px;
+      font-size: 13.5px;
+      color: rgba(241, 243, 247, 0.55);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-inner strong {
+      color: #f6f7f9;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+    .footer-links a:hover { color: #ffffff; }
+    .footer-sep { display: none; }
+
+    @media (max-width: 860px) {
+      .nav-link { display: none; }
+    }
+
+    @media (max-width: 720px) {
+      main {
+        padding: 102px 18px 68px;
+      }
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+      }
+      .footer-links {
+        justify-content: center;
+        gap: 10px;
+        font-size: 13px;
+      }
+      .footer-long {
+        display: none;
+      }
+      .footer-sep {
+        display: inline;
+        opacity: 0.35;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <span class="logo"><img src="icon128.png" alt=""></span>
+  <nav class="top-nav" aria-label="Primary">
+    <a class="nav-brand" href="./">
+      <img src="icon128.png" alt="">
       <span>FoldTube</span>
-    </header>
+    </a>
+    <div class="nav-actions">
+      <a class="nav-link" href="./#features">Features</a>
+      <a class="nav-link" href="./#faq">FAQ</a>
+      <a class="nav-link" href="privacy.html" aria-current="page">Privacy</a>
+      <a class="nav-link" href="https://github.com/ymj/FoldTube" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="btn btn-sm btn-secondary store-chrome" href="https://chromewebstore.google.com/detail/foldtube-youtube-tab-mana/phkhokoagdgofaaofmecfaibcnnahhoh" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
+        <span>Chrome</span>
+      </a>
+      <a class="btn btn-sm btn-secondary store-firefox" href="https://addons.mozilla.org/en-US/firefox/addon/foldtube-youtube-tab-manager/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 0 0-4 12.7A5 5 0 1 0 16 8c-1.5 0-2.5.8-3 2"/></svg>
+        <span>Firefox</span>
+      </a>
+    </div>
+  </nav>
 
+  <main>
+    <div class="kicker">STAYS PRIVATE</div>
     <h1>Privacy Policy</h1>
     <p class="updated">Last updated: November 24, 2026</p>
 
@@ -123,10 +381,29 @@
       added, this policy will be updated beforehand, with a new date at the top.</p>
 
     <h2>Contact</h2>
-    <p>Questions about privacy: <a href="mailto:foldtube@osumapps.com">foldtube@osumapps.com</a></p>
-
-    <footer>FoldTube is a browser extension for Chrome, Brave, Edge and Firefox.
-      <a href="https://github.com/ymj/FoldTube">Source code on GitHub</a>.</footer>
+    <p>Questions about privacy: <a href="mailto:hello+foldtube@osumapps.com">hello+foldtube@osumapps.com</a></p>
   </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span><strong>FoldTube</strong> · Made OSum by Yazan Malakha</span>
+      <div class="footer-links">
+        <a href="https://chromewebstore.google.com/detail/foldtube-youtube-tab-mana/phkhokoagdgofaaofmecfaibcnnahhoh" target="_blank" rel="noopener noreferrer">Chrome<span class="footer-long"> Web Store</span></a>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <a href="https://addons.mozilla.org/en-US/firefox/addon/foldtube-youtube-tab-manager/" target="_blank" rel="noopener noreferrer">Firefox<span class="footer-long"> Add-ons</span></a>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <a href="https://github.com/ymj/FoldTube" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function highlightDetectedBrowser() {
+      const isFirefox = /Firefox/i.test(navigator.userAgent || '');
+      document.querySelector(isFirefox ? '.store-firefox' : '.store-chrome')?.classList.add('is-detected');
+    })();
+  </script>
 </body>
 </html>

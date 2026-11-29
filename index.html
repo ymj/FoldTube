@@ -221,22 +221,29 @@
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: #f6f7f9;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #222634;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.28);
+      background: #2c3144;
+      border-color: rgba(255, 255, 255, 0.52);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
+    .btn-secondary.store-firefox:not(.is-detected) svg { color: #ff9436; }
+    .btn-secondary.store-chrome:not(.is-detected) svg { color: #60a5fa; }
+
     body.page-light .top-nav .btn-secondary:not(.is-detected) {
-      background: rgba(17, 19, 24, 0.06);
+      background: #ffffff;
       color: var(--text-light);
-      border-color: rgba(17, 19, 24, 0.14);
+      border-color: rgba(17, 19, 24, 0.24);
+      box-shadow: 0 2px 6px rgba(17, 19, 24, 0.08);
     }
     body.page-light .top-nav .btn-secondary:not(.is-detected):hover {
-      background: rgba(17, 19, 24, 0.11);
+      background: #f3f4f6;
+      border-color: rgba(17, 19, 24, 0.38);
     }
 
     .btn svg { width: 18px; height: 18px; flex: none; }
@@ -400,6 +407,7 @@
       position: sticky;
       top: 0;
       height: 100vh;
+      height: 100svh;
       width: 100%;
       overflow: hidden;
       display: flex;
@@ -794,17 +802,26 @@
       width: 100%;
       overflow: hidden;
       background: #0f0f0f;
+      transition: background-color 0.25s ease;
     }
 
-    .scene-img {
+    .is-light #viewport {
+      background: #f5f5f5;
+    }
+
+    .scene-layer {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
-      height: auto;
       display: block;
       opacity: 0;
       will-change: transform, opacity;
+    }
+
+    .scene-layer img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     /* Local YouTube watch-page mock (Scene 1 before fold) */
@@ -1180,48 +1197,211 @@
     .footer-links {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 20px;
     }
     .footer-links a:hover { color: #ffffff; }
-    .footer-author { color: rgba(241, 243, 247, 0.8); }
-    .footer-author:hover, .footer-author:focus-visible { color: #ffffff; text-decoration: underline; }
+    .footer-sep { display: none; }
 
     /* ═══════════════════════════════════════════
-       Mobile & Reduced-Motion Responsive Fallback
+       Mobile & Reduced-Motion Responsive Tuning
        ═══════════════════════════════════════════ */
-    .mobile-story { display: none; }
-
     @media (max-width: 860px) {
       .nav-link { display: none; }
       .bento { grid-template-columns: 1fr; }
-      #story-track { display: none; }
-      .mobile-story {
-        display: flex;
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        padding: 104px 18px 44px;
+      }
+      .hero-ctas {
         flex-direction: column;
-        gap: 28px;
-        padding: 24px 18px 64px;
-        max-width: 680px;
-        margin: 0 auto;
+        align-items: stretch;
+        max-width: 310px;
+        margin-left: auto;
+        margin-right: auto;
       }
-      .mobile-card {
-        border-radius: 18px;
-        overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        background: #14161e;
+      .hero-ctas .btn {
+        width: 100%;
       }
-      .mobile-card.light {
-        background: #f4f5f8;
-        color: var(--text-light);
-        border-color: rgba(17, 19, 24, 0.12);
+      .hero-meta {
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
       }
-      .mobile-card-head { padding: 22px 20px 16px; }
-      .mobile-card-head .k { font-size: 11px; font-weight: 750; letter-spacing: 0.14em; text-transform: uppercase; color: #ff6961; margin-bottom: 6px; }
-      .mobile-card.light .mobile-card-head .k { color: #d92626; }
-      .mobile-card-head h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 6px; }
-      .mobile-card-head p { font-size: 14.5px; line-height: 1.45; color: var(--muted-dark); }
-      .mobile-card.light .mobile-card-head p { color: var(--muted-light); }
-      .mobile-card img { width: 100%; display: block; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-      .mobile-card.light img { border-top-color: rgba(17, 19, 24, 0.08); }
+      .hero-meta .meta-sep {
+        display: none;
+      }
+      .scroll-cue {
+        margin-top: 24px;
+      }
+
+      #story-track {
+        height: 480vh;
+      }
+      #story-sticky {
+        padding: 80px 12px 0;
+      }
+
+      .chapter-nav {
+        display: none;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+      }
+      .footer-links {
+        justify-content: center;
+        gap: 10px;
+        font-size: 13px;
+      }
+      .footer-long {
+        display: none;
+      }
+      .footer-sep {
+        display: inline;
+        opacity: 0.35;
+      }
+
+      .stage-header {
+        min-height: 78px;
+        margin-bottom: 12px;
+        padding: 0 4px;
+      }
+      #stage-eyebrow {
+        font-size: 10.5px;
+        margin-bottom: 4px;
+      }
+      #stage-title {
+        font-size: 1.42rem;
+        margin-bottom: 5px;
+      }
+      #stage-sub {
+        font-size: 0.875rem;
+        line-height: 1.35;
+      }
+
+      #tabbar {
+        height: 34px;
+        padding: 0 10px;
+      }
+      .lights {
+        gap: 5px;
+        margin-right: 8px;
+      }
+      .lights i {
+        width: 9px;
+        height: 9px;
+      }
+      .yt-tab {
+        height: 25px;
+        padding: 0 5px;
+        font-size: 10px;
+      }
+      .yt-tab:nth-child(n+6) {
+        display: none;
+      }
+      #foldtube-tab {
+        left: 52px;
+        height: 25px;
+        font-size: 11px;
+        padding: 0 10px 0 8px;
+      }
+
+      #toolbar {
+        height: 36px;
+        padding: 0 10px;
+        gap: 8px;
+      }
+      .nav-btns { display: none; }
+      #omnibar {
+        height: 24px;
+        padding: 0 10px;
+        font-size: 11px;
+      }
+      #omnibar-pill { display: none; }
+      #ext-btn {
+        height: 25px;
+        padding: 0 8px 0 6px;
+        font-size: 10.5px;
+      }
+
+      #shortcut-pill {
+        top: 76px;
+        right: 12px;
+        padding: 6px 11px;
+        font-size: 11.5px;
+      }
+
+      #yt-watch-mock {
+        grid-template-columns: 1fr;
+        align-content: start;
+        gap: 12px;
+        padding: 12px;
+      }
+      .yt-watch-title {
+        font-size: 14px;
+        margin-top: 8px;
+      }
+      .yt-watch-chan {
+        font-size: 12px;
+      }
+      .yt-sidebar {
+        gap: 9px;
+      }
+      .yt-side-item {
+        grid-template-columns: 104px 1fr;
+        gap: 9px;
+      }
+      .yt-side-item img {
+        width: 104px;
+        height: 58px;
+      }
+      .yt-side-item:nth-child(n+4) {
+        display: none;
+      }
+
+      #callout-badge {
+        bottom: 14px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        padding: 8px 14px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      #privacy-pills {
+        bottom: 12px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        width: calc(100% - 20px);
+      }
+      .p-pill {
+        justify-content: center;
+        padding: 6px 8px;
+        font-size: 10.5px;
+        gap: 5px;
+      }
+      .p-pill::before {
+        width: 14px;
+        height: 14px;
+        font-size: 9.5px;
+        flex: none;
+      }
+
+      .faq-item summary {
+        padding: 17px 18px;
+        font-size: 15.5px;
+      }
+      .faq-answer {
+        padding: 0 18px 18px;
+        font-size: 14.5px;
+      }
     }
 
     @media (max-width: 520px) {
@@ -1290,9 +1470,9 @@
       </div>
       <div class="hero-meta">
         <span>No account required</span>
-        <span>·</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
         <span>Zero tracking or analytics</span>
-        <span>·</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
         <span>Works on Videos, Shorts &amp; Live</span>
       </div>
       <a class="scroll-cue" href="#story-track">
@@ -1391,12 +1571,30 @@
               </div>
             </div>
 
-            <img id="img-top" class="scene-img" src="img/scene-top.jpg" alt="FoldTube dark dashboard showing saved videos">
-            <img id="img-shorts" class="scene-img" src="img/scene-shorts.jpg" alt="FoldTube dashboard showing Videos and Shorts with playback resume bars">
-            <img id="img-filter" class="scene-img" src="img/scene-filter.jpg" alt="FoldTube search combined with Videos and 15-30 min active filter pills">
-            <img id="img-bulk" class="scene-img" src="img/scene-bulk.jpg" alt="FoldTube bulk selection with sticky action bar">
-            <img id="img-light" class="scene-img" src="img/scene-light.jpg" alt="FoldTube light theme with channel grouping and compact list view">
-            <img id="img-privacy" class="scene-img" src="img/scene-privacy.jpg" alt="FoldTube Settings showing local JSON and HTML Backup and Restore">
+            <picture id="img-top" class="scene-layer">
+              <source media="(max-width: 720px)" srcset="img/mobile-scene-top.jpg">
+              <img src="img/scene-top.jpg" alt="FoldTube dark dashboard showing saved videos">
+            </picture>
+            <picture id="img-shorts" class="scene-layer">
+              <source media="(max-width: 720px)" srcset="img/mobile-scene-shorts.jpg">
+              <img src="img/scene-shorts.jpg" alt="FoldTube dashboard showing Videos and Shorts with playback resume bars">
+            </picture>
+            <picture id="img-filter" class="scene-layer">
+              <source media="(max-width: 720px)" srcset="img/mobile-scene-filter.jpg">
+              <img src="img/scene-filter.jpg" alt="FoldTube search combined with Videos and 15-30 min active filter pills">
+            </picture>
+            <picture id="img-bulk" class="scene-layer">
+              <source media="(max-width: 720px)" srcset="img/mobile-scene-bulk.jpg">
+              <img src="img/scene-bulk.jpg" alt="FoldTube bulk selection with sticky action bar">
+            </picture>
+            <picture id="img-light" class="scene-layer">
+              <source media="(max-width: 720px)" srcset="img/mobile-scene-light.jpg">
+              <img src="img/scene-light.jpg" alt="FoldTube light theme with channel grouping and compact list view">
+            </picture>
+            <picture id="img-privacy" class="scene-layer">
+              <source media="(max-width: 720px)" srcset="img/mobile-scene-privacy.jpg">
+              <img src="img/scene-privacy.jpg" alt="FoldTube Settings showing local JSON and HTML Backup and Restore">
+            </picture>
 
             <div id="callout-badge">Instant Undo · 90-day History · Zero tracking</div>
             <div id="privacy-pills">
@@ -1409,50 +1607,6 @@
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- Mobile Stacked Walkthrough -->
-  <section class="mobile-story" aria-label="Product highlights">
-    <article class="mobile-card">
-      <div class="mobile-card-head">
-        <div class="k">Watch &amp; Resume</div>
-        <h2>Every YouTube tab, one clean list.</h2>
-        <p>Fold all your open YouTube tabs in one click and pick up right where you left off.</p>
-      </div>
-      <img src="img/scene-shorts.jpg" alt="FoldTube dashboard showing Videos and Shorts" loading="lazy">
-    </article>
-    <article class="mobile-card">
-      <div class="mobile-card-head">
-        <div class="k">Search &amp; Filter</div>
-        <h2>Find the right video in seconds.</h2>
-        <p>Search titles or channels and filter by Videos, Shorts, or how much time you have.</p>
-      </div>
-      <img src="img/scene-filter.jpg" alt="FoldTube search and filter pills" loading="lazy">
-    </article>
-    <article class="mobile-card">
-      <div class="mobile-card-head">
-        <div class="k">Select &amp; Undo</div>
-        <h2>Open or clear videos in bulk.</h2>
-        <p>Select multiple videos at once — backed by instant Undo and 90-day History.</p>
-      </div>
-      <img src="img/scene-bulk.jpg" alt="FoldTube bulk selection action bar" loading="lazy">
-    </article>
-    <article class="mobile-card light">
-      <div class="mobile-card-head">
-        <div class="k">Browse Your Way</div>
-        <h2>Group by channel. Grid or list.</h2>
-        <p>Switch between grid or a compact list, in Light or Dark mode — or let your system choose.</p>
-      </div>
-      <img src="img/scene-light.jpg" alt="FoldTube light theme with channel grouping and list view" loading="lazy">
-    </article>
-    <article class="mobile-card">
-      <div class="mobile-card-head">
-        <div class="k">Stays Private</div>
-        <h2>100% on your device. No account. No tracking.</h2>
-        <p>Your watch list never leaves your browser, with one-click JSON and HTML backups anytime.</p>
-      </div>
-      <img src="img/scene-privacy.jpg" alt="FoldTube local JSON and HTML backup settings" loading="lazy">
-    </article>
   </section>
 
   <!-- Feature Bento & Shortcuts -->
@@ -1581,11 +1735,14 @@
 
   <footer>
     <div class="footer-inner">
-      <span><strong>FoldTube</strong> · Made OSum by <a class="footer-author" href="https://x.com/ymj" target="_blank" rel="me noopener noreferrer" title="@ymj on X">Yazan Malakha</a></span>
+      <span><strong>FoldTube</strong> · Made OSum by Yazan Malakha</span>
       <div class="footer-links">
-        <a href="https://chromewebstore.google.com/detail/foldtube-youtube-tab-mana/phkhokoagdgofaaofmecfaibcnnahhoh" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
-        <a href="https://addons.mozilla.org/en-US/firefox/addon/foldtube-youtube-tab-manager/" target="_blank" rel="noopener noreferrer">Firefox Add-ons</a>
+        <a href="https://chromewebstore.google.com/detail/foldtube-youtube-tab-mana/phkhokoagdgofaaofmecfaibcnnahhoh" target="_blank" rel="noopener noreferrer">Chrome<span class="footer-long"> Web Store</span></a>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <a href="https://addons.mozilla.org/en-US/firefox/addon/foldtube-youtube-tab-manager/" target="_blank" rel="noopener noreferrer">Firefox<span class="footer-long"> Add-ons</span></a>
+        <span class="footer-sep" aria-hidden="true">|</span>
         <a href="https://github.com/ymj/FoldTube" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="footer-sep" aria-hidden="true">|</span>
         <a href="privacy.html">Privacy Policy</a>
       </div>
     </div>
@@ -1651,7 +1808,9 @@
       const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
       const track = document.getElementById('story-track');
+      const chapterNav = document.querySelector('.chapter-nav');
       const chapterBtns = [...document.querySelectorAll('.chapter-btn')];
+      let lastActiveChapter = -1;
       const el = {
         progress: document.getElementById('story-progress-fill'),
         bgLight: document.getElementById('stage-bg-light'),
@@ -1748,6 +1907,16 @@
         el.sub.textContent = ch.sub;
         chapterBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
 
+        // On narrow mobile screens, keep the active chapter pill centered in the horizontal bar.
+        if (idx !== lastActiveChapter) {
+          lastActiveChapter = idx;
+          if (chapterNav && chapterNav.scrollWidth > chapterNav.clientWidth) {
+            const btn = chapterBtns[idx];
+            const target = btn.offsetLeft - (chapterNav.clientWidth - btn.offsetWidth) / 2;
+            chapterNav.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+          }
+        }
+
         // Light mode crossfade for Chapter 5 (0.67 -> 0.85)
         const lightMix = p < 0.66
           ? 0
@@ -1813,7 +1982,8 @@
         const callIn = easeOutCubic(invLerp(0.54, 0.58, p));
         const callOut = 1 - easeOutCubic(invLerp(0.65, 0.68, p));
         el.callout.style.opacity = (callIn * callOut).toFixed(3);
-        el.callout.style.transform = `translateY(${lerp(14, 0, callIn).toFixed(1)}px)`;
+        const callTx = window.innerWidth <= 720 ? '-50%' : '0px';
+        el.callout.style.transform = `translate(${callTx}, ${lerp(14, 0, callIn).toFixed(1)}px)`;
 
         // Chapter 5: Light Mode + Channels + List View
         const lightIn = easeInOutCubic(invLerp(0.66, 0.70, p));
