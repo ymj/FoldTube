@@ -1408,6 +1408,25 @@
       .nav-actions .btn-sm span.label-long { display: none; }
     }
 
+    @media (max-width: 440px) {
+      .top-nav .nav-actions {
+        display: none;
+      }
+      .hero-eyebrow {
+        flex-wrap: nowrap;
+        white-space: nowrap;
+        gap: 8px;
+        font-size: 11.5px;
+      }
+      .hero-eyebrow-item {
+        gap: 4px;
+      }
+      .hero-eyebrow-item svg {
+        width: 12px;
+        height: 12px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .scroll-cue .chev { animation: none; }
