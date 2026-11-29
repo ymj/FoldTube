@@ -687,7 +687,10 @@
       font-weight: 700;
       cursor: pointer;
       flex: none;
-      transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+      transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.12s;
+    }
+    #ext-btn:active {
+      transform: scale(0.95);
     }
     .ext-icon-wrap {
       position: relative;
@@ -702,6 +705,8 @@
     #ext-btn.folded {
       border-color: transparent;
       background: rgba(255, 255, 255, 0.06);
+      cursor: default;
+      pointer-events: none;
     }
     .is-light #ext-btn.folded {
       background: rgba(17, 19, 24, 0.06);
@@ -1686,7 +1691,7 @@
       <img src="icon128.png" alt="FoldTube">
     </div>
     <h2>Reclaim your browser tabs.</h2>
-    <p>Install FoldTube in seconds. Free forever, open-source on GitHub, and completely on your device.</p>
+    <p>Install FoldTube in seconds. Free forever, open-source on GitHub, and runs privately on your device.</p>
     <div class="hero-ctas">
       <a class="btn btn-lg btn-primary store-chrome" href="https://chromewebstore.google.com/detail/foldtube-youtube-tab-mana/phkhokoagdgofaaofmecfaibcnnahhoh" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
@@ -1824,34 +1829,108 @@
         },
         {
           start: 0.52, end: 0.68, jump: 0.60,
-          eyebrow: 'SELECT & UNDO',
+          eyebrow: 'CLEAN UP WITHOUT WORRY',
           title: 'Open or clear multiple videos at once.',
-          sub: 'Select as many videos as you want — with instant Undo and 90-day History.',
+          sub: 'Select multiple videos to open or remove in one go, with instant Undo and 90-day History.',
         },
         {
           start: 0.68, end: 0.84, jump: 0.76,
           eyebrow: 'BROWSE YOUR WAY',
-          title: 'Group by channel. Grid, list, light or dark.',
-          sub: 'View your list as visual cards or compact rows, in the theme that fits your screen.',
+          title: 'Every channel, neatly grouped.',
+          sub: 'Group videos by type or channel and switch layouts or themes to match how you browse.',
         },
         {
           start: 0.84, end: 1.01, jump: 0.94,
           eyebrow: 'STAYS PRIVATE',
           title: '100% on your device. No account. No tracking.',
-          sub: 'Your watch list stays in your browser — with one-click JSON and HTML backups anytime.',
+          sub: 'Your watch list stays in your browser with one-click exports and backups at any time.',
         },
       ];
 
-      function jumpToProgress(p) {
+      const easeInOutQuad = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+      let foldAnimRaf = 0;
+      let cancelFoldAnim = null;
+
+      function animateFoldToDashboard() {
+        if (cancelFoldAnim) cancelFoldAnim();
+
         const rect = track.getBoundingClientRect();
         const trackTop = window.scrollY + rect.top;
         const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-        window.scrollTo({ top: trackTop + p * maxScroll, behavior: 'smooth' });
+        const startY = window.scrollY;
+        const foldStartY = trackTop + 0.068 * maxScroll;
+        const targetY = trackTop + 0.215 * maxScroll;
+
+        if (startY >= targetY - 2) return;
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          window.scrollTo({ top: targetY, behavior: 'instant' });
+          renderProgress(0.215);
+          return;
+        }
+
+        const needsLead = startY < foldStartY;
+        const leadMs = !needsLead ? 0 : (startY < trackTop - 40 ? 150 : 50);
+        const foldFromY = Math.max(startY, foldStartY);
+        const foldSpan = Math.max(1, targetY - foldStartY);
+        const foldFrac = clamp((targetY - foldFromY) / foldSpan, 0.25, 1);
+        const foldMs = Math.round(1150 * foldFrac);
+        const totalMs = leadMs + foldMs;
+
+        const stop = () => {
+          if (foldAnimRaf) {
+            cancelAnimationFrame(foldAnimRaf);
+            foldAnimRaf = 0;
+          }
+          window.removeEventListener('wheel', stop);
+          window.removeEventListener('touchstart', stop);
+          window.removeEventListener('keydown', onKeyCancel);
+          cancelFoldAnim = null;
+        };
+
+        const onKeyCancel = (e) => {
+          if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Space', ' ', 'Home', 'End'].includes(e.key)) {
+            stop();
+          }
+        };
+
+        cancelFoldAnim = stop;
+        window.addEventListener('wheel', stop, { passive: true });
+        window.addEventListener('touchstart', stop, { passive: true });
+        window.addEventListener('keydown', onKeyCancel);
+
+        const t0 = performance.now();
+        function step(now) {
+          const elapsed = now - t0;
+          let y;
+          if (needsLead && elapsed < leadMs) {
+            const lt = clamp(elapsed / leadMs, 0, 1);
+            y = lerp(startY, foldStartY, easeOutCubic(lt));
+          } else {
+            const ft = clamp((elapsed - leadMs) / foldMs, 0, 1);
+            const eased = lerp(ft, easeInOutQuad(ft), 0.65);
+            y = lerp(foldFromY, targetY, eased);
+          }
+
+          window.scrollTo({ top: y, behavior: 'instant' });
+          const currentRect = track.getBoundingClientRect();
+          const currentP = clamp(-currentRect.top / maxScroll, 0, 1);
+          renderProgress(currentP);
+
+          if (elapsed < totalMs) {
+            foldAnimRaf = requestAnimationFrame(step);
+          } else {
+            stop();
+          }
+        }
+
+        foldAnimRaf = requestAnimationFrame(step);
       }
 
       // Interactive "Click to fold" button inside the demo browser!
       el.extBtn.addEventListener('click', () => {
-        jumpToProgress(0.22);
+        animateFoldToDashboard();
       });
 
       function renderProgress(p) {
