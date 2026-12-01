@@ -92,8 +92,22 @@
 ]
   </script>
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0b0c10">
+  <meta id="meta-theme-color" name="theme-color" content="#0b0c10">
   <link rel="icon" href="icon128.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('foldtube-theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f7fa' : '#0b0c10');
+      } catch (_) {}
+    })();
+  </script>
   <style>
     :root {
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
@@ -130,6 +144,7 @@
     /* ═══════════════════════════════════════════
        Fixed Top Navigation
        ═══════════════════════════════════════════ */
+    html[data-theme="dark"] .top-nav,
     .top-nav {
       position: fixed;
       top: 0;
@@ -145,13 +160,21 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-dark);
       transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
-    body.page-light .top-nav {
+    html[data-theme="light"] .top-nav,
+    html[data-theme="dark"] body.stage-invert .top-nav {
       background: rgba(255, 255, 255, 0.88);
       border-bottom-color: rgba(17, 19, 24, 0.08);
       color: var(--text-light);
+    }
+
+    html[data-theme="light"] body.stage-invert .top-nav {
+      background: rgba(12, 13, 18, 0.78);
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+      color: var(--text-dark);
     }
 
     .nav-brand {
@@ -169,10 +192,62 @@
       border-radius: 7px;
     }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .nav-actions {
       display: flex;
       align-items: center;
       gap: 10px;
+    }
+
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease, color 0.2s ease;
+    }
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:active { transform: translateY(0); }
+    .theme-toggle svg { width: 17px; height: 17px; display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+
+    html[data-theme="light"] .theme-toggle,
+    html[data-theme="dark"] body.stage-invert .theme-toggle {
+      background: rgba(17, 19, 24, 0.05);
+      border-color: rgba(17, 19, 24, 0.14);
+      color: var(--text-light);
+    }
+    html[data-theme="light"] .theme-toggle:hover,
+    html[data-theme="dark"] body.stage-invert .theme-toggle:hover {
+      background: rgba(17, 19, 24, 0.1);
+      border-color: rgba(17, 19, 24, 0.26);
+    }
+    html[data-theme="light"] body.stage-invert .theme-toggle {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: var(--text-dark);
+    }
+    html[data-theme="light"] body.stage-invert .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.32);
     }
 
     .nav-link {
@@ -235,16 +310,39 @@
     .btn-secondary.store-firefox:not(.is-detected) svg { color: #ff9436; }
     .btn-secondary.store-chrome:not(.is-detected) svg { color: #60a5fa; }
 
-    body.page-light .top-nav .btn-secondary:not(.is-detected) {
+    html[data-theme="light"] .btn-secondary:not(.is-detected),
+    html[data-theme="dark"] body.stage-invert .top-nav .btn-secondary:not(.is-detected) {
       background: #ffffff;
       color: var(--text-light);
-      border-color: rgba(17, 19, 24, 0.24);
-      box-shadow: 0 2px 6px rgba(17, 19, 24, 0.08);
+      border-color: rgba(17, 19, 24, 0.2);
+      box-shadow: 0 2px 8px rgba(17, 19, 24, 0.08);
     }
-    body.page-light .top-nav .btn-secondary:not(.is-detected):hover {
+    html[data-theme="light"] .btn-secondary:not(.is-detected):hover,
+    html[data-theme="dark"] body.stage-invert .top-nav .btn-secondary:not(.is-detected):hover {
       background: #f3f4f6;
-      border-color: rgba(17, 19, 24, 0.38);
+      border-color: rgba(17, 19, 24, 0.34);
+      box-shadow: 0 4px 12px rgba(17, 19, 24, 0.12);
     }
+    html[data-theme="light"] .btn-secondary.store-firefox:not(.is-detected) svg,
+    html[data-theme="dark"] body.stage-invert .top-nav .btn-secondary.store-firefox:not(.is-detected) svg {
+      color: #ea6c12;
+    }
+    html[data-theme="light"] .btn-secondary.store-chrome:not(.is-detected) svg,
+    html[data-theme="dark"] body.stage-invert .top-nav .btn-secondary.store-chrome:not(.is-detected) svg {
+      color: #2563eb;
+    }
+    html[data-theme="light"] body.stage-invert .top-nav .btn-secondary:not(.is-detected) {
+      background: #222634;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.34);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    html[data-theme="light"] body.stage-invert .top-nav .btn-secondary:not(.is-detected):hover {
+      background: #2c3144;
+      border-color: rgba(255, 255, 255, 0.52);
+    }
+    html[data-theme="light"] body.stage-invert .top-nav .btn-secondary.store-firefox:not(.is-detected) svg { color: #ff9436; }
+    html[data-theme="light"] body.stage-invert .top-nav .btn-secondary.store-chrome:not(.is-detected) svg { color: #60a5fa; }
 
     .btn svg { width: 18px; height: 18px; flex: none; }
     .btn-sm svg { width: 16px; height: 16px; }
@@ -590,6 +688,16 @@
       transform-origin: center bottom;
     }
     .yt-tab.active { background: #30333e; color: #ffffff; }
+    .is-light .yt-tab {
+      background: #dcdfe6;
+      border-color: rgba(17, 19, 24, 0.08);
+      color: rgba(17, 19, 24, 0.72);
+    }
+    .is-light .yt-tab.active {
+      background: #ffffff;
+      color: #111318;
+      border-color: rgba(17, 19, 24, 0.12);
+    }
     .yt-dot {
       flex: none;
       width: 13px;
@@ -670,6 +778,8 @@
       color: rgba(17, 19, 24, 0.65);
     }
     #omnibar-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    #omnibar-pill { font-size: 11px; color: #ff847c; font-weight: 700; flex: none; margin-left: 8px; }
+    .is-light #omnibar-pill { color: #d92626; }
 
     #ext-btn {
       position: relative;
@@ -701,6 +811,15 @@
     #ext-btn:hover {
       background: rgba(255, 36, 36, 0.3);
       box-shadow: 0 0 18px rgba(255, 36, 36, 0.45);
+    }
+    .is-light #ext-btn:not(.folded) {
+      background: rgba(230, 38, 38, 0.1);
+      border-color: rgba(230, 38, 38, 0.42);
+      color: #b91c1c;
+    }
+    .is-light #ext-btn:not(.folded):hover {
+      background: rgba(230, 38, 38, 0.18);
+      box-shadow: 0 0 16px rgba(230, 38, 38, 0.22);
     }
     #ext-btn.folded {
       border-color: transparent;
@@ -825,6 +944,11 @@
     .yt-side-item img { width: 124px; height: 70px; border-radius: 7px; object-fit: cover; }
     .yt-side-title { font-size: 12px; font-weight: 600; line-height: 1.28; color: #f1f1f1; margin-bottom: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .yt-side-chan { font-size: 11px; color: #9e9e9e; }
+    .is-light #yt-watch-mock { background: #ffffff; }
+    .is-light .yt-watch-title,
+    .is-light .yt-side-title { color: #0f0f0f; }
+    .is-light .yt-watch-chan,
+    .is-light .yt-side-chan { color: #606060; }
 
     /* Floating pills inside the stage */
     #callout-badge {
@@ -885,6 +1009,22 @@
       color: #4ade80;
       font-size: 11px;
       font-weight: 800;
+    }
+    .is-light #callout-badge {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(17, 19, 24, 0.14);
+      color: #111318;
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.16);
+    }
+    .is-light .p-pill {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(17, 19, 24, 0.14);
+      color: #111318;
+      box-shadow: 0 10px 26px rgba(17, 24, 39, 0.14);
+    }
+    .is-light .p-pill::before {
+      background: rgba(22, 163, 74, 0.16);
+      color: #15803d;
     }
 
     /* Progress bar along top of sticky stage */
@@ -1170,6 +1310,180 @@
     .footer-sep { display: none; }
 
     /* ═══════════════════════════════════════════
+       Light Theme Overrides (html[data-theme="light"])
+       ═══════════════════════════════════════════ */
+    html[data-theme="light"] {
+      background: #f6f7fa;
+      color: var(--text-light);
+    }
+    html[data-theme="light"] body {
+      background: #f6f7fa;
+      color: var(--text-light);
+    }
+    html[data-theme="light"] .hero {
+      background:
+        radial-gradient(960px 440px at 50% 0%, rgba(230, 34, 34, 0.11), transparent 68%),
+        radial-gradient(540px 320px at 85% 25%, rgba(6, 95, 212, 0.06), transparent 68%),
+        linear-gradient(180deg, #ffffff 0%, #f4f5f9 100%);
+    }
+    html[data-theme="light"] .hero::before {
+      background-image:
+        linear-gradient(to right, rgba(17, 19, 24, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 19, 24, 0.04) 1px, transparent 1px);
+    }
+    html[data-theme="light"] .hero-eyebrow {
+      color: rgba(17, 19, 24, 0.72);
+    }
+    html[data-theme="light"] .hero-eyebrow-item svg {
+      color: rgba(17, 19, 24, 0.5);
+    }
+    html[data-theme="light"] .hero-eyebrow a.hero-eyebrow-item:hover {
+      color: #111318;
+    }
+    html[data-theme="light"] .hero-eyebrow-sep {
+      background: rgba(17, 19, 24, 0.18);
+    }
+    html[data-theme="light"] .hero h1 {
+      color: #111318;
+    }
+    html[data-theme="light"] .hero h1 em {
+      background: linear-gradient(135deg, #c81b1b 0%, #f04438 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    html[data-theme="light"] .hero-sub {
+      color: var(--muted-light);
+    }
+    html[data-theme="light"] .hero-meta {
+      color: rgba(17, 19, 24, 0.58);
+    }
+    html[data-theme="light"] .scroll-cue {
+      color: rgba(17, 19, 24, 0.56);
+    }
+    html[data-theme="light"] .scroll-cue .chev {
+      border-color: rgba(17, 19, 24, 0.22);
+    }
+    html[data-theme="light"] .story-progress {
+      background: rgba(17, 19, 24, 0.08);
+    }
+    html[data-theme="light"] body.stage-invert .story-progress {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    html[data-theme="light"] .features-section {
+      background: linear-gradient(180deg, #f4f5f9 0%, #ffffff 100%);
+      border-top-color: rgba(17, 19, 24, 0.08);
+    }
+    html[data-theme="light"] .section-kicker {
+      color: #d92626;
+    }
+    html[data-theme="light"] .section-heading {
+      color: #111318;
+    }
+    html[data-theme="light"] .bento-card {
+      background: #ffffff;
+      border-color: rgba(17, 19, 24, 0.09);
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
+    }
+    html[data-theme="light"] .bento-card:hover {
+      border-color: rgba(217, 38, 38, 0.34);
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+    }
+    html[data-theme="light"] .bento-icon {
+      background: rgba(230, 38, 38, 0.08);
+      border-color: rgba(230, 38, 38, 0.2);
+      color: #d92626;
+    }
+    html[data-theme="light"] .bento-card h3 {
+      color: #111318;
+    }
+    html[data-theme="light"] .bento-card p {
+      color: var(--muted-light);
+    }
+    html[data-theme="light"] .shortcuts-strip {
+      background: #ffffff;
+      border-color: rgba(17, 19, 24, 0.09);
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
+    }
+    html[data-theme="light"] .shortcut-item {
+      color: var(--muted-light);
+    }
+    html[data-theme="light"] .shortcut-item kbd {
+      background: #f3f4f6;
+      border-color: rgba(17, 19, 24, 0.16);
+      color: #111318;
+    }
+    html[data-theme="light"] .faq-section {
+      background: #ffffff;
+      border-top-color: rgba(17, 19, 24, 0.08);
+    }
+    html[data-theme="light"] .faq-list {
+      background: #f8f9fc;
+      border-color: rgba(17, 19, 24, 0.1);
+    }
+    html[data-theme="light"] .faq-item + .faq-item {
+      border-top-color: rgba(17, 19, 24, 0.08);
+    }
+    html[data-theme="light"] .faq-item summary {
+      color: #111318;
+    }
+    html[data-theme="light"] .faq-item summary:hover {
+      background: rgba(17, 19, 24, 0.03);
+    }
+    html[data-theme="light"] .faq-item summary::after {
+      border-color: rgba(17, 19, 24, 0.45);
+    }
+    html[data-theme="light"] .faq-item[open] summary::after {
+      border-color: #d92626;
+    }
+    html[data-theme="light"] .faq-answer {
+      color: var(--muted-light);
+    }
+    html[data-theme="light"] .faq-answer strong {
+      color: #111318;
+    }
+    html[data-theme="light"] .faq-answer a {
+      color: #c81e1e;
+    }
+    html[data-theme="light"] .faq-answer a:hover {
+      color: #111318;
+    }
+    html[data-theme="light"] .final-cta {
+      background:
+        radial-gradient(860px 440px at 50% 60%, rgba(230, 34, 34, 0.12), transparent 68%),
+        linear-gradient(180deg, #ffffff 0%, #f1f3f8 100%);
+    }
+    html[data-theme="light"] .final-icon {
+      background: #ffffff;
+      border-color: rgba(17, 19, 24, 0.1);
+      box-shadow: 0 14px 36px rgba(17, 24, 39, 0.12), 0 0 42px rgba(230, 38, 38, 0.12);
+    }
+    html[data-theme="light"] .final-cta h2 {
+      color: #111318;
+    }
+    html[data-theme="light"] .final-cta p {
+      color: var(--muted-light);
+    }
+    html[data-theme="light"] footer {
+      background: #eceef4;
+      border-top-color: rgba(17, 19, 24, 0.08);
+      color: rgba(17, 19, 24, 0.62);
+    }
+    html[data-theme="light"] footer strong {
+      color: #111318;
+    }
+    html[data-theme="light"] .footer-links a:hover {
+      color: #111318;
+    }
+    html[data-theme="light"] .footer-author {
+      color: rgba(17, 19, 24, 0.85);
+    }
+    html[data-theme="light"] .footer-author:hover,
+    html[data-theme="light"] .footer-author:focus-visible {
+      color: #111318;
+    }
+
+    /* ═══════════════════════════════════════════
        Mobile & Reduced-Motion Responsive Tuning
        ═══════════════════════════════════════════ */
     @media (max-width: 860px) {
@@ -1403,19 +1717,25 @@
       <img src="icon128.png" alt="">
       <span>FoldTube</span>
     </a>
-    <div class="nav-actions">
-      <a class="nav-link" href="#features">Features</a>
-      <a class="nav-link" href="#faq">FAQ</a>
-      <a class="nav-link" href="privacy.html">Privacy</a>
-      <a class="nav-link" href="https://github.com/ymj/FoldTube" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a class="btn btn-sm btn-secondary store-chrome" href="https://chromewebstore.google.com/detail/foldtube-youtube-tab-mana/phkhokoagdgofaaofmecfaibcnnahhoh" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
-        <span>Chrome</span>
-      </a>
-      <a class="btn btn-sm btn-secondary store-firefox" href="https://addons.mozilla.org/en-US/firefox/addon/foldtube-youtube-tab-manager/" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 0 0-4 12.7A5 5 0 1 0 16 8c-1.5 0-2.5.8-3 2"/></svg>
-        <span>Firefox</span>
-      </a>
+    <div class="nav-right">
+      <div class="nav-actions">
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="privacy.html">Privacy</a>
+        <a class="nav-link" href="https://github.com/ymj/FoldTube" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-sm btn-secondary store-chrome" href="https://chromewebstore.google.com/detail/foldtube-youtube-tab-mana/phkhokoagdgofaaofmecfaibcnnahhoh" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
+          <span>Chrome</span>
+        </a>
+        <a class="btn btn-sm btn-secondary store-firefox" href="https://addons.mozilla.org/en-US/firefox/addon/foldtube-youtube-tab-manager/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 0 0-4 12.7A5 5 0 1 0 16 8c-1.5 0-2.5.8-3 2"/></svg>
+          <span>Firefox</span>
+        </a>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
     </div>
   </nav>
 
@@ -1494,7 +1814,7 @@
             <div class="nav-btns" aria-hidden="true"><span>←</span><span>→</span><span>↻</span></div>
             <div id="omnibar">
               <span id="omnibar-text">youtube.com/watch?v=QqsLTNkzvaY</span>
-              <span id="omnibar-pill" style="font-size:11px;color:#ff847c;font-weight:700;">17 open YouTube tabs</span>
+              <span id="omnibar-pill">17 open YouTube tabs</span>
             </div>
             <button id="ext-btn" type="button" title="Click to fold tabs">
               <span class="ext-icon-wrap">
@@ -1544,27 +1864,51 @@
               </div>
             </div>
 
-            <picture id="img-top" class="scene-layer">
+            <picture id="img-top" class="scene-layer"
+              data-dark-desktop="img/scene-top.jpg" data-dark-mobile="img/mobile-scene-top.jpg"
+              data-light-desktop="img/scene-top-light.jpg" data-light-mobile="img/mobile-scene-top-light.jpg">
+              <source media="(max-width: 720px) and (prefers-color-scheme: light)" srcset="img/mobile-scene-top-light.jpg">
+              <source media="(prefers-color-scheme: light)" srcset="img/scene-top-light.jpg">
               <source media="(max-width: 720px)" srcset="img/mobile-scene-top.jpg">
-              <img src="img/scene-top.jpg" alt="FoldTube dark dashboard showing saved videos">
+              <img src="img/scene-top.jpg" alt="FoldTube dashboard showing saved videos">
             </picture>
-            <picture id="img-shorts" class="scene-layer">
+            <picture id="img-shorts" class="scene-layer"
+              data-dark-desktop="img/scene-shorts.jpg" data-dark-mobile="img/mobile-scene-shorts.jpg"
+              data-light-desktop="img/scene-shorts-light.jpg" data-light-mobile="img/mobile-scene-shorts-light.jpg">
+              <source media="(max-width: 720px) and (prefers-color-scheme: light)" srcset="img/mobile-scene-shorts-light.jpg">
+              <source media="(prefers-color-scheme: light)" srcset="img/scene-shorts-light.jpg">
               <source media="(max-width: 720px)" srcset="img/mobile-scene-shorts.jpg">
               <img src="img/scene-shorts.jpg" alt="FoldTube dashboard showing Videos and Shorts with playback resume bars">
             </picture>
-            <picture id="img-filter" class="scene-layer">
+            <picture id="img-filter" class="scene-layer"
+              data-dark-desktop="img/scene-filter.jpg" data-dark-mobile="img/mobile-scene-filter.jpg"
+              data-light-desktop="img/scene-filter-light.jpg" data-light-mobile="img/mobile-scene-filter-light.jpg">
+              <source media="(max-width: 720px) and (prefers-color-scheme: light)" srcset="img/mobile-scene-filter-light.jpg">
+              <source media="(prefers-color-scheme: light)" srcset="img/scene-filter-light.jpg">
               <source media="(max-width: 720px)" srcset="img/mobile-scene-filter.jpg">
               <img src="img/scene-filter.jpg" alt="FoldTube search combined with Videos and 15-30 min active filter pills">
             </picture>
-            <picture id="img-bulk" class="scene-layer">
+            <picture id="img-bulk" class="scene-layer"
+              data-dark-desktop="img/scene-bulk.jpg" data-dark-mobile="img/mobile-scene-bulk.jpg"
+              data-light-desktop="img/scene-bulk-light.jpg" data-light-mobile="img/mobile-scene-bulk-light.jpg">
+              <source media="(max-width: 720px) and (prefers-color-scheme: light)" srcset="img/mobile-scene-bulk-light.jpg">
+              <source media="(prefers-color-scheme: light)" srcset="img/scene-bulk-light.jpg">
               <source media="(max-width: 720px)" srcset="img/mobile-scene-bulk.jpg">
               <img src="img/scene-bulk.jpg" alt="FoldTube bulk selection with sticky action bar">
             </picture>
-            <picture id="img-light" class="scene-layer">
+            <picture id="img-light" class="scene-layer"
+              data-dark-desktop="img/scene-light.jpg" data-dark-mobile="img/mobile-scene-light.jpg"
+              data-light-desktop="img/scene-channel-dark.jpg" data-light-mobile="img/mobile-scene-channel-dark.jpg">
+              <source media="(max-width: 720px) and (prefers-color-scheme: light)" srcset="img/mobile-scene-channel-dark.jpg">
+              <source media="(prefers-color-scheme: light)" srcset="img/scene-channel-dark.jpg">
               <source media="(max-width: 720px)" srcset="img/mobile-scene-light.jpg">
-              <img src="img/scene-light.jpg" alt="FoldTube light theme with channel grouping and compact list view">
+              <img src="img/scene-light.jpg" alt="FoldTube contrasting theme with channel grouping and compact list view">
             </picture>
-            <picture id="img-privacy" class="scene-layer">
+            <picture id="img-privacy" class="scene-layer"
+              data-dark-desktop="img/scene-privacy.jpg" data-dark-mobile="img/mobile-scene-privacy.jpg"
+              data-light-desktop="img/scene-privacy-light.jpg" data-light-mobile="img/mobile-scene-privacy-light.jpg">
+              <source media="(max-width: 720px) and (prefers-color-scheme: light)" srcset="img/mobile-scene-privacy-light.jpg">
+              <source media="(prefers-color-scheme: light)" srcset="img/scene-privacy-light.jpg">
               <source media="(max-width: 720px)" srcset="img/mobile-scene-privacy.jpg">
               <img src="img/scene-privacy.jpg" alt="FoldTube Settings showing local JSON and HTML Backup and Restore">
             </picture>
@@ -1953,8 +2297,8 @@
         el.stageHeader.style.opacity = headerAlpha.toFixed(3);
         el.stageHeader.style.transform = `translateY(${headerY.toFixed(1)}px)`;
 
-        // Light mode crossfade for Chapter 5 (centered on 0.68 and 0.84)
-        const lightMix = p < 0.655
+        // Contrast theme crossfade for Chapter 5 (dark -> light in dark mode, light -> dark in light mode)
+        const contrastMix = p < 0.655
           ? 0
           : p < 0.705
             ? easeInOutCubic(invLerp(0.655, 0.705, p))
@@ -1962,12 +2306,15 @@
               ? 1
               : 1 - easeInOutCubic(invLerp(0.815, 0.865, p));
 
+        const baseIsLight = document.documentElement.dataset.theme === 'light';
+        const lightMix = baseIsLight ? 1 - contrastMix : contrastMix;
+
         el.bgLight.style.opacity = lightMix.toFixed(3);
         el.gridLight.style.opacity = lightMix.toFixed(3);
         el.gridDark.style.opacity = (1 - lightMix).toFixed(3);
         const isLight = lightMix > 0.5;
         el.shell.classList.toggle('is-light', isLight);
-        document.body.classList.toggle('page-light', isLight);
+        document.body.classList.toggle('stage-invert', contrastMix > 0.5);
         el.title.style.color = isLight ? '#111318' : '#f6f7f9';
         el.sub.style.color = isLight ? 'rgba(17, 19, 24, 0.66)' : 'rgba(241, 243, 247, 0.72)';
         el.eyebrow.style.color = isLight ? '#d92626' : '#ff6961';
@@ -2039,15 +2386,85 @@
         });
       }
 
+      function renderCurrent() {
+        const rect = track.getBoundingClientRect();
+        const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+        const p = clamp(-rect.top / maxScroll, 0, 1);
+        renderProgress(p);
+      }
+
+      // Theme management: defaults to OS prefers-color-scheme, with manual sun/moon toggle persisted in localStorage.
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const metaThemeColor = document.getElementById('meta-theme-color');
+      const themeMedia = window.matchMedia('(prefers-color-scheme: light)');
+      const scenePictures = [...document.querySelectorAll('picture.scene-layer')];
+
+      function syncThemeImages(theme) {
+        const prefix = theme === 'light' ? 'light' : 'dark';
+        scenePictures.forEach((pic) => {
+          const mobileSrc = pic.dataset[`${prefix}Mobile`];
+          const desktopSrc = pic.dataset[`${prefix}Desktop`];
+          if (!mobileSrc || !desktopSrc) return;
+          const img = pic.querySelector('img');
+          pic.querySelectorAll('source').forEach((s) => s.remove());
+          const srcEl = document.createElement('source');
+          srcEl.media = '(max-width: 720px)';
+          srcEl.srcset = mobileSrc;
+          pic.insertBefore(srcEl, img);
+          if (img && img.getAttribute('src') !== desktopSrc) {
+            img.setAttribute('src', desktopSrc);
+          }
+        });
+      }
+
+      function updateThemeToggleLabel(theme) {
+        if (!themeToggleBtn) return;
+        const label = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+        themeToggleBtn.setAttribute('aria-label', label);
+        themeToggleBtn.setAttribute('title', label);
+      }
+
+      function applyTheme(theme, { persist = false, forceImages = false } = {}) {
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        if (metaThemeColor) {
+          metaThemeColor.setAttribute('content', theme === 'light' ? '#f6f7fa' : '#0b0c10');
+        }
+        updateThemeToggleLabel(theme);
+        if (persist) {
+          try { localStorage.setItem('foldtube-theme', theme); } catch (_) {}
+        }
+        if (forceImages) {
+          syncThemeImages(theme);
+        }
+        renderCurrent();
+      }
+
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('foldtube-theme'); } catch (_) {}
+      const osTheme = themeMedia.matches ? 'light' : 'dark';
+      const initialTheme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : osTheme;
+      // Only touch <picture> DOM on startup if a saved override differs from OS preference (zero extra fetches otherwise).
+      applyTheme(initialTheme, { forceImages: Boolean(savedTheme && savedTheme !== osTheme) });
+
+      themeToggleBtn?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        applyTheme(next, { persist: true, forceImages: true });
+      });
+
+      themeMedia.addEventListener?.('change', (e) => {
+        let override = null;
+        try { override = localStorage.getItem('foldtube-theme'); } catch (_) {}
+        if (override === 'light' || override === 'dark') return;
+        applyTheme(e.matches ? 'light' : 'dark', { forceImages: false });
+      });
+
       let rafId = 0;
       function onScroll() {
         if (rafId) return;
         rafId = requestAnimationFrame(() => {
           rafId = 0;
-          const rect = track.getBoundingClientRect();
-          const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-          const p = clamp(-rect.top / maxScroll, 0, 1);
-          renderProgress(p);
+          renderCurrent();
         });
       }
 

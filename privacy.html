@@ -12,8 +12,22 @@
   <meta property="og:url" content="https://foldtube.app/privacy.html">
   <meta property="og:image" content="https://foldtube.app/img/og-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0b0c10">
+  <meta id="meta-theme-color" name="theme-color" content="#0b0c10">
   <link rel="icon" href="icon128.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('foldtube-theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f7fa' : '#0b0c10');
+      } catch (_) {}
+    })();
+  </script>
   <style>
     :root {
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
@@ -85,11 +99,42 @@
       border-radius: 7px;
     }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .nav-actions {
       display: flex;
       align-items: center;
       gap: 10px;
     }
+
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease, color 0.2s ease;
+    }
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:active { transform: translateY(0); }
+    .theme-toggle svg { width: 17px; height: 17px; display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 
     .nav-link {
       font-size: 14px;
@@ -270,6 +315,77 @@
     .footer-author:hover, .footer-author:focus-visible { color: #ffffff; text-decoration: underline; }
     .footer-sep { display: none; }
 
+    /* ═══════════════════════════════════════════
+       Light Theme Overrides (html[data-theme="light"])
+       ═══════════════════════════════════════════ */
+    html[data-theme="light"] {
+      background: #f6f7fa;
+      color: #111318;
+    }
+    html[data-theme="light"] body {
+      background:
+        radial-gradient(880px 380px at 50% 0%, rgba(230, 34, 34, 0.09), transparent 68%),
+        linear-gradient(180deg, #ffffff 0%, #f6f7fa 420px, #f6f7fa 100%);
+      color: #111318;
+    }
+    html[data-theme="light"] .top-nav {
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom-color: rgba(17, 19, 24, 0.08);
+      color: #111318;
+    }
+    html[data-theme="light"] .nav-link:hover,
+    html[data-theme="light"] .nav-link[aria-current="page"] {
+      background: rgba(17, 19, 24, 0.06);
+    }
+    html[data-theme="light"] .btn-secondary:not(.is-detected) {
+      background: #ffffff;
+      color: #111318;
+      border-color: rgba(17, 19, 24, 0.2);
+      box-shadow: 0 2px 8px rgba(17, 19, 24, 0.08);
+    }
+    html[data-theme="light"] .btn-secondary:not(.is-detected):hover {
+      background: #f3f4f6;
+      border-color: rgba(17, 19, 24, 0.34);
+    }
+    html[data-theme="light"] .btn-secondary.store-firefox:not(.is-detected) svg { color: #ea6c12; }
+    html[data-theme="light"] .btn-secondary.store-chrome:not(.is-detected) svg { color: #2563eb; }
+    html[data-theme="light"] .theme-toggle {
+      background: rgba(17, 19, 24, 0.05);
+      border-color: rgba(17, 19, 24, 0.14);
+      color: #111318;
+    }
+    html[data-theme="light"] .theme-toggle:hover {
+      background: rgba(17, 19, 24, 0.1);
+      border-color: rgba(17, 19, 24, 0.26);
+    }
+    html[data-theme="light"] .kicker { color: #d92626; }
+    html[data-theme="light"] h1,
+    html[data-theme="light"] h2,
+    html[data-theme="light"] main strong { color: #111318; }
+    html[data-theme="light"] .updated { color: rgba(17, 19, 24, 0.55); }
+    html[data-theme="light"] .summary,
+    html[data-theme="light"] main p.summary {
+      background: #ffffff;
+      border-color: rgba(17, 19, 24, 0.1);
+      border-left-color: #d92626;
+      color: #111318;
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
+    }
+    html[data-theme="light"] main p,
+    html[data-theme="light"] main ul { color: rgba(17, 19, 24, 0.7); }
+    html[data-theme="light"] main a { color: #c81e1e; }
+    html[data-theme="light"] main a:hover { color: #111318; }
+    html[data-theme="light"] footer {
+      background: #eceef4;
+      border-top-color: rgba(17, 19, 24, 0.08);
+      color: rgba(17, 19, 24, 0.62);
+    }
+    html[data-theme="light"] .footer-inner strong,
+    html[data-theme="light"] .footer-links a:hover,
+    html[data-theme="light"] .footer-author:hover,
+    html[data-theme="light"] .footer-author:focus-visible { color: #111318; }
+    html[data-theme="light"] .footer-author { color: rgba(17, 19, 24, 0.85); }
+
     @media (max-width: 860px) {
       .nav-link { display: none; }
     }
@@ -310,19 +426,25 @@
       <img src="icon128.png" alt="">
       <span>FoldTube</span>
     </a>
-    <div class="nav-actions">
-      <a class="nav-link" href="./#features">Features</a>
-      <a class="nav-link" href="./#faq">FAQ</a>
-      <a class="nav-link" href="privacy.html" aria-current="page">Privacy</a>
-      <a class="nav-link" href="https://github.com/ymj/FoldTube" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a class="btn btn-sm btn-secondary store-chrome" href="https://chromewebstore.google.com/detail/foldtube-youtube-tab-mana/phkhokoagdgofaaofmecfaibcnnahhoh" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
-        <span>Chrome</span>
-      </a>
-      <a class="btn btn-sm btn-secondary store-firefox" href="https://addons.mozilla.org/en-US/firefox/addon/foldtube-youtube-tab-manager/" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 0 0-4 12.7A5 5 0 1 0 16 8c-1.5 0-2.5.8-3 2"/></svg>
-        <span>Firefox</span>
-      </a>
+    <div class="nav-right">
+      <div class="nav-actions">
+        <a class="nav-link" href="./#features">Features</a>
+        <a class="nav-link" href="./#faq">FAQ</a>
+        <a class="nav-link" href="privacy.html" aria-current="page">Privacy</a>
+        <a class="nav-link" href="https://github.com/ymj/FoldTube" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-sm btn-secondary store-chrome" href="https://chromewebstore.google.com/detail/foldtube-youtube-tab-mana/phkhokoagdgofaaofmecfaibcnnahhoh" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
+          <span>Chrome</span>
+        </a>
+        <a class="btn btn-sm btn-secondary store-firefox" href="https://addons.mozilla.org/en-US/firefox/addon/foldtube-youtube-tab-manager/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 0 0-4 12.7A5 5 0 1 0 16 8c-1.5 0-2.5.8-3 2"/></svg>
+          <span>Firefox</span>
+        </a>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
     </div>
   </nav>
 
@@ -408,9 +530,41 @@
   </footer>
 
   <script>
-    (function highlightDetectedBrowser() {
+    (function initPrivacyPage() {
       const isFirefox = /Firefox/i.test(navigator.userAgent || '');
       document.querySelector(isFirefox ? '.store-firefox' : '.store-chrome')?.classList.add('is-detected');
+
+      const toggleBtn = document.getElementById('theme-toggle');
+      const metaTheme = document.getElementById('meta-theme-color');
+      const media = window.matchMedia('(prefers-color-scheme: light)');
+
+      function setTheme(theme, persist) {
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#f6f7fa' : '#0b0c10');
+        if (toggleBtn) {
+          const label = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+          toggleBtn.setAttribute('aria-label', label);
+          toggleBtn.setAttribute('title', label);
+        }
+        if (persist) {
+          try { localStorage.setItem('foldtube-theme', theme); } catch (_) {}
+        }
+      }
+
+      setTheme(document.documentElement.dataset.theme || (media.matches ? 'light' : 'dark'), false);
+
+      toggleBtn?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      media.addEventListener?.('change', (e) => {
+        let saved = null;
+        try { saved = localStorage.getItem('foldtube-theme'); } catch (_) {}
+        if (saved === 'light' || saved === 'dark') return;
+        setTheme(e.matches ? 'light' : 'dark', false);
+      });
     })();
   </script>
 </body>
